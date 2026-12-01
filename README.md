@@ -1,8 +1,37 @@
-# @dialegu/diseno
+# Referente Dialegu · `@dialegu/diseno`
 
-Sistema de diseño compartido de Dialegu para la web y plataforma (dialegu.com), Leer Dialegu (leer.dialegu.com) y Sistematízame (sistematiza.dialegu.com).
+**El Referente Dialegu es el lugar único donde cada herramienta compartida tiene su ficha (para qué sirve, cómo se recorre, roles, estados y paridad), junto al glosario común, la norma de diseño y los estilos base que usan todos los productos.**
 
-La norma, con sus motivos, está en `docs/SISTEMA-DISENO-DIALEGU.md` de Dialegu-Platform. Este paquete es su implementación. Toda decisión se justifica desde el viaje de la persona: llegar, entender, aportar, ver que llegó, leer a los demás y volver.
+Vale para los cinco productos: dialegu.com (Encuentros y la Mesa), Sistematízame, Leer Dialegu, Cocrear y Bitácora. Cada producto conserva su repositorio, su tema y su ritmo. Lo que comparten se decide aquí.
+
+| Capa | Dónde | Para qué |
+|---|---|---|
+| 1. Norma de diseño y experiencia | [`norma/`](norma/) | Los principios, los tokens y el registro de decisiones (R y D), con sus motivos |
+| 2. Glosario común | [`GLOSARIO.md`](GLOSARIO.md) | Los mismos nombres de roles, estados y reglas en todos los productos |
+| 3. Fichas de herramientas | [`herramientas/`](herramientas/) | Una ficha por herramienta compartida, con su tabla de paridad verificada en el código |
+| 4. Estilos y fuentes | `nucleo/`, `mesa/`, `fuentes/` | El paquete que instalan los productos (abajo) |
+
+## La regla
+
+> **Ninguna herramienta compartida, nueva o con un cambio de comportamiento, pasa a especificación sin citar su ficha y sin declarar qué diferencias adopta.**
+
+En la práctica:
+- **Especificación.** Toda especificación empieza con el bloque «Ficha del Referente»: qué ficha sigue (o la ficha nueva que adjunta) y qué diferencias deliberadas adopta. Si cambia el vocabulario del glosario, lo aprueba la persona dueña antes de programar.
+- **Implementación.** Codex, Neon y cualquier agente leen la ficha citada como parte del encargo. No la cambian por su cuenta: si la realidad técnica choca con ella, lo dicen en el PR.
+- **Revisión.** Un PR que toca una herramienta compartida no queda listo hasta que su producto se actualiza en la tabla de paridad, o hasta que la brecha queda anotada.
+- **Quién lo cuida.** Claude es el custodio operativo: consulta la ficha al especificar y la actualiza al revisar. La persona dueña aprueba el vocabulario y las decisiones nuevas.
+
+Cada repositorio de producto enlaza este Referente en su `AGENTS.md`.
+
+## Qué no va aquí
+
+El repositorio es **público**. No lleva datos de personas, de clientes ni de procesos, ni secretos. Las fichas nombran herramientas y archivos de código, no a quienes las usan.
+
+---
+
+## El paquete de estilos
+
+La norma visual está en [`norma/SISTEMA-DISENO-DIALEGU.md`](norma/SISTEMA-DISENO-DIALEGU.md). Este paquete es su implementación. Toda decisión se justifica desde el viaje de la persona: llegar, entender, aportar, ver que llegó, leer a los demás y volver.
 
 ## Qué trae
 
@@ -12,6 +41,7 @@ La norma, con sus motivos, está en `docs/SISTEMA-DISENO-DIALEGU.md` de Dialegu-
 | `nucleo/nucleo.css` | Tokens `--dlg-*`: papeles tipográficos, estados, foco, radios, área mínima; foco visible y movimiento reducido |
 | `mesa/mesa.css` | Modo mesa: papel, cartulina Bristol de cuatro colores con su tinta, mesa de noche y los objetos para aportar (hoja, filtros, postit, aviso, muro tipo corcho, muro de aportes con `.muro` y `.nota`) |
 | `catalogo/index.html` | El sistema funcionando, para revisar y decidir |
+| `herramientas/` | Una ficha por herramienta compartida (muro de presentación, próximamente muro de aportes y galería), con su tabla de paridad entre productos. No se publica como código: orienta el diseño |
 
 **Tipografía de diálogo:** en toda superficie donde se lee en común, se conversa o se cocrea, la interfaz usa **Dialegu Escolar** (la «a» escolar, cifras del mismo ancho) y lo que escribe una persona va en **Shantell Sans**, como una tarjeta de Metaplan. Una superficie de diálogo en español descarga unos 87 KB de fuentes.
 

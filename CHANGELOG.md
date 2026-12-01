@@ -1,5 +1,15 @@
 # Cambios
 
+## Sin publicar · Referente Dialegu (30-11-2026)
+
+Sin cambios en el CSS ni en las fuentes: no exige actualizar el paquete en los productos.
+
+- El repositorio pasa a ser el **Referente Dialegu**, con cuatro capas: norma, glosario, fichas de herramientas y estilos.
+- **`norma/`**: `SISTEMA-DISENO-DIALEGU.md` y `MANUAL-EXPERIENCIA-INTERFAZ-DIALEGU.md` se trasladan desde Web-Dialegu, que deja un enlace.
+- **`GLOSARIO.md`**: roles, estados y reglas comunes. Los comentarios usan `abierto · incorporado · descartado` en todo el ecosistema.
+- **Fichas nuevas**: revisión y cocreación de documentos, muro de aportes y galería, con su tabla de paridad verificada el 30-11-2026.
+- **La regla**: ninguna herramienta compartida pasa a especificación sin citar su ficha.
+
 ## 0.7.0 · 25-09-2026
 
 - **`fuentes-sistematiza.css`** (opcional): Atkinson Hyperlegible 400 y 700, redonda y cursiva, para la interfaz de Sistematízame (decisión D14). Con ella Sistematízame sale de Google Fonts.
