@@ -1,14 +1,17 @@
 # Fichas de herramientas
 
-Una misma herramienta vive en más de un producto del ecosistema: la mesa de Encuentros (dialegu.com), Sistematízame y Leer. Sin un lugar común, cada producto la mejora por su lado y la mejora no vuelve a los otros. El muro de presentación es el ejemplo: nació en la mesa de Encuentros, Sistematízame lo pasó al modo mesa y lo probó en producción (R15), y Encuentros siguió con el diseño anterior hasta que se portó.
+Una misma herramienta vive en más de un producto del ecosistema: Encuentros (dialegu.com), Sistematízame, Cocrear y Leer. Sin un lugar común, cada producto la mejora por su lado y la mejora no vuelve a los otros. El muro de presentación es el ejemplo: nació en la mesa de Encuentros, Sistematízame lo pasó al modo mesa y lo probó en producción (R15), y Encuentros siguió con el diseño anterior hasta que se portó.
 
-Cada herramienta compartida tiene aquí **una ficha**. La norma general está en `docs/SISTEMA-DISENO-DIALEGU.md` de Web-Dialegu (§6.6, decisión R18); la ficha es su aplicación a una herramienta concreta.
+Cada herramienta compartida tiene aquí **una ficha**. La norma general está en [`../norma/SISTEMA-DISENO-DIALEGU.md`](../norma/SISTEMA-DISENO-DIALEGU.md) (§6.6, decisión R18) y el vocabulario en [`../GLOSARIO.md`](../GLOSARIO.md). La ficha es su aplicación a una herramienta concreta. Ninguna herramienta compartida pasa a especificación sin citar su ficha (ver la regla en el [README](../README.md)).
 
 | Herramienta | Ficha | Productos |
 |---|---|---|
-| Muro de presentación | [muro-presentacion.md](muro-presentacion.md) | Encuentros, Sistematízame |
+| Muro de presentación | [muro-presentacion.md](muro-presentacion.md) | Encuentros, Sistematízame, Cocrear |
+| Muro de aportes | [muro-aportes.md](muro-aportes.md) | Encuentros, Sistematízame, Cocrear, Leer |
+| Galería de obras y experiencias | [galeria.md](galeria.md) | Encuentros, Sistematízame, Cocrear |
+| Revisión y cocreación de documentos | [revision-documentos.md](revision-documentos.md) | Encuentros (en vivo), Cocrear y Sistematízame (por bloques) |
 
-Próximas fichas: muro de aportes (Encuentros, Sistematízame, Leer) y galería (Encuentros).
+Próximas fichas: línea de tiempo, mapa colaborativo, autobalance, exportaciones, roles y acceso, agentes de IA.
 
 ## Qué lleva una ficha
 
