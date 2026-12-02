@@ -10,6 +10,7 @@ Cada herramienta compartida tiene aquí **una ficha**. La norma general está en
 | Muro de aportes | [muro-aportes.md](muro-aportes.md) | Encuentros, Sistematízame, Cocrear, Leer |
 | Galería de obras y experiencias | [galeria.md](galeria.md) | Encuentros, Sistematízame, Cocrear |
 | Revisión y cocreación de documentos | [revision-documentos.md](revision-documentos.md) | Encuentros (en vivo), Cocrear y Sistematízame (por bloques) |
+| Lector de obras: libros plegables y canciones | [lector-obras.md](lector-obras.md) | Leer, Sistematízame, Web-Dialegu |
 
 Próximas fichas: línea de tiempo, mapa colaborativo, autobalance, exportaciones, roles y acceso, agentes de IA.
 
