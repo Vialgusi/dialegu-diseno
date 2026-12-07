@@ -1,7 +1,7 @@
 # Revisión y cocreación de documentos
 
-> **Ficha de herramienta · revisión 1 · 30-11-2026**  
-> **Productos:** Web-Dialegu / Encuentros (`revisar_documento`), Cocrear (`revision_documento`), Sistematízame (`revision_documentos`, especificación aprobada el 30-11-2026). Leer y Bitácora no implementan esta herramienta general (tienen revisiones propias de libros y de transcripciones).  
+> **Ficha de herramienta · revisión 2 · 07-12-2026**  
+> **Productos:** Web-Dialegu / Encuentros (`revisar_documento`), Web-Dialegu / Comunidades (`documentos`, en construcción desde el 07-12-2026), Cocrear (`revision_documento`), Sistematízame (`revision_documentos`, especificación aprobada el 30-11-2026). Leer y Bitácora no implementan esta herramienta general (tienen revisiones propias de libros y de transcripciones).  
 > **Principio clave:** existen **dos modalidades sanas** bajo esta familia. No se mezclan en una sola pantalla, pero comparten reglas de privacidad, trazabilidad y vocabulario cuando se tocan.
 
 ## 1. Para qué sirve y sus dos modalidades sanas
@@ -11,7 +11,7 @@ Permite que un grupo revise un documento sin multiplicar archivos de Word ni per
 | Modalidad | Cuándo se usa | Qué hace la persona | Productos |
 |---|---|---|---|
 | **A · Revisión en vivo sobre árbol o matriz** | Encuentro sincrónico de 20–45 minutos, sobre todo desde el celular, ante un plan, matriz o reglamento ya estructurado. | Lee parte por parte y elige una postura breve con motivo; no reescribe párrafos. Quien facilita conduce hacia donde hay desacuerdo. | **Encuentros (Web-Dialegu)** |
-| **B · Revisión y cocreación asíncrona por bloques** | Procesos de días o semanas sobre manuscritos, planes o informes en prosa (con rondas, historial y entregas en Word/PDF). | Lee el documento por secciones, comenta fragmentos y propone cambios de texto con diferencia palabra por palabra; la responsable decide cada propuesta y congela rondas. | **Cocrear** y **Sistematízame** |
+| **B · Revisión y cocreación asíncrona por bloques** | Procesos de días o semanas sobre manuscritos, planes o informes en prosa (con rondas, historial y entregas en Word/PDF). | Lee el documento por secciones, comenta fragmentos y propone cambios de texto con diferencia palabra por palabra; la responsable decide cada propuesta y congela rondas. | **Cocrear**, **Sistematízame** y **Comunidades (Web-Dialegu)** |
 
 **Momento del viaje:** *validar y mejorar juntos lo escrito* (en Encuentros, durante el encuentro; en Cocrear y Sistematízame, en la fase de revisión y validación).
 
@@ -64,6 +64,19 @@ Permite que un grupo revise un documento sin multiplicar archivos de Word ni per
 | **Exportar `.docx` limpio** | ✓ `EscritorDocx` propio | ✓ Planificado en RD3 (`phpword` o `EscritorDocx`) | ✗ |
 | **Exportar informe de trazabilidad** | ✓ HTML imprimible y `.docx` (por ronda, anónimo por defecto) | ✓ Planificado en RD3 (HTML imprimible y `.docx`, respeta anonimato) | Reporte interno en pantalla + **CSV anónimo** por parte (`revision.csv`) |
 | **Exportar `.md` y PDF diagramado** | ✓ En R7 (Vialgusi/Cocrear#116): `.md` o `.zip` con imágenes y versión diagramada para imprimir a PDF, probada en Edge al 100 % | ✓ Planificados en RD3 (`.md` + versión diagramada para imprimir a PDF en Chrome/Edge) | ✗ |
+
+### Comunidades de Web-Dialegu (revisión 2, 07-12-2026)
+
+La persona pidió llevar la modalidad B a la Comunidad de Memoria para revisar, en comunidad, la guía «Hagamos memoria» y la estrategia «Sembrando cuidado». Es un **port** de Sistematízame (misma lógica de dominio), con estas diferencias deliberadas:
+
+| Aspecto | Comunidades | Por qué |
+|---|---|---|
+| Encendido | Por comunidad, desde «Gestión» (`settings_json.documentos.enabled`), apagado por defecto | Cada comunidad decide si revisa documentos |
+| Roles | Coordinación = responsable; facilitación = coautoría; miembros activos = revisión; observadores = solo lectura | Reusa los roles de `CommunityMember` |
+| Alcance de la revisión | `comunidad` (todos los miembros activos, por defecto) o `lista` (invitadas una a una) | En una comunidad la revisión es colectiva; los documentos sensibles pueden acotarse |
+| Seudónimo | «Persona 1, 2…» | Vocabulario de comunidad, no de evaluación |
+| Ciclo visible | Línea «Leer · Comentar y proponer · Decidir · Nueva versión», fecha de cierre opcional por ronda y tarjeta en «Hoy» | La persona pidió que la revisión funcione como un ciclo |
+| Salidas | `.md`, versión imprimible y trazabilidad; sin `.docx` | Primera entrega acotada |
 
 ## 6. Brechas prioritarias y siguiente paso
 1. **Vocabulario común (decidido el 30-11-2026, ver [GLOSARIO](../GLOSARIO.md)):** comentarios `abierto / incorporado / descartado`; opción `coautoria_decide`; código de rol `revision`. Sistematízame lo usa desde RD1. **Cocrear lo adopta en su próxima entrega** de revisión (hoy `resuelto` y `coautoria_acepta`). Una propuesta desfasada nunca se acepta a ciegas: Sistematízame la bloquea y Cocrear exige confirmación mostrando el diff contra el texto actual; las dos cumplen la norma.
