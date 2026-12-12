@@ -1,7 +1,7 @@
 # Revisión y cocreación de documentos
 
 > **Ficha de herramienta · revisión 2 · 07-12-2026**  
-> **Productos:** Web-Dialegu / Encuentros (`revisar_documento`), Web-Dialegu / Comunidades (`documentos`, en construcción desde el 07-12-2026), Cocrear (`revision_documento`), Sistematízame (`revision_documentos`, especificación aprobada el 30-11-2026). Leer y Bitácora no implementan esta herramienta general (tienen revisiones propias de libros y de transcripciones).  
+> **Productos** · Encuentros en vivo, Comunidades, Sistematízame y Cocrear por bloques.
 > **Principio clave:** existen **dos modalidades sanas** bajo esta familia. No se mezclan en una sola pantalla, pero comparten reglas de privacidad, trazabilidad y vocabulario cuando se tocan.
 
 ## 1. Para qué sirve y sus dos modalidades sanas
@@ -22,7 +22,7 @@ Permite que un grupo revise un documento sin multiplicar archivos de Word ni per
 | **Responsable / Facilitación** | Facilitador del encuentro | `facilita` (Responsable) | Responsable (`ProcesoPolicy::esResponsable` + designadas) | Prepara/importa, configura opciones, ve identidades reales, conduce o decide propuestas, abre/cierra rondas y exporta. |
 | **Coautoría** *(solo Mod. B)* | — | `coautoria` | Coautoría (equipo del proceso o lista acotada) | Lee, comenta y propone cambios; decide solo si el documento activa la opción explícita (`coautoria_decide` / `coautoria_acepta`). |
 | **Revisión / Participante** | Participante | `evaluacion` (comenta y propone) y `participa` (solo comenta) | Revisión (invitadas una a una al documento) | Lee y aporta según su modalidad; no decide ni exporta. En Mod. B con anonimato aparece con seudónimo estable. |
-| **Agente de IA** *(opcional)* | Piloto WebMCP (apagado por defecto) | MCP / API (apagado por defecto, solo invitadas) | Fuera de alcance (apagado) | Solo lee y prepara borradores con cuota; **nunca decide, nunca publica y nunca firma sin la persona**. |
+| **Agente de IA** *(opcional)* | Piloto WebMCP (apagado por defecto) | MCP / API (apagado por defecto, solo invitadas) | Agente de documento sin verificar | Solo lee y prepara borradores con cuota; **nunca decide, nunca publica y nunca firma sin la persona**. |
 
 ## 3. Viaje y anatomía mínima
 
@@ -42,32 +42,22 @@ Permite que un grupo revise un documento sin multiplicar archivos de Word ni per
 
 ## 5. Tabla de paridad entre Cocrear, Sistematízame y Web-Dialegu
 
-*Verificada el 30-11-2026 sobre: Cocrear en `feature/integracion-2026-11` (`app/Servicios/RevisionDocumentoService.php`, `ImportarDocumentoService.php`, `ExportarDocumentoService.php`, `docs/specs/SPEC-COCREAR-R1..R6`) más R7 en Vialgusi/Cocrear#116 (abierto); Sistematízame sobre `docs/specs/SPEC-SISTEMATIZA-REVISION-DOCUMENTOS.md` (RD1 en construcción); Web-Dialegu en rama base (`RevisionDocumentoService.php`, `MatrizXlsx.php`, `desk-tool-revision.blade.php`, `ExportarRevisionController.php`, `WebMcpPilotService.php`).*
+Corte del 12-12-2026 por lectura de código. E = Encuentros y U = Comunidades en Web-Dialegu `origin/develop` (`374468289`). S = Sistematízame `origin/main` (`63133ac`). C = Cocrear `origin/espejo/develop` (`6b701e8`). Las referencias indican archivo y línea inicial. Una función similar no implica que se compartan permisos ni pantallas.
 
-| Comportamiento / Capacidad | Cocrear (`revision_documento`, construido) | Sistematízame (`revision_documentos`, spec RD1–RD3) | Web-Dialegu / Encuentros (`revisar_documento`, construido) |
+| Comportamiento | Cocrear | Sistematízame | Encuentros |
 |---|---|---|---|
-| **Modalidad** | B · Asíncrona por bloques | B · Asíncrona por bloques | A · En vivo sobre árbol/matriz |
-| **Estado real al 30-11-2026** | Construida (R1 a R6) en la rama de integración; R7 (salidas) en Vialgusi/Cocrear#116. Aún sin producción | Especificación aprobada (RD1–RD3 en construcción) | Construida y usada en encuentros reales (sin UI para editar posturas propias ni enmiendas REV-E) |
-| **Cómo entra el documento** | Pegar texto (sintaxis Markdown básica) o **importar `.docx`** con comentarios y control de cambios | Vacío, pegar texto o **subir `.md`** (≤ 1 MB). Sin `.docx` | **Importar `.xlsx`** reconstruyendo jerarquía desde celdas combinadas |
-| **Unidad de revisión** | 7 tipos de bloque (`titulo`, `parrafo`, `lista`, `cita`, `nota`; `tabla` e `imagen` solo comentables) | 6 tipos de bloque (`titulo`, `parrafo`, `lista`, `cita`, `nota`, `tabla`). Sin `imagen` | Nodos de árbol multinivel (ej. Eje › Programa › Proyecto) + campo `target_element` |
-| **Edición directa de la responsable** | Sí (sus propuestas se aplican al instante y quedan en historial) | Sí (crea versión nueva e historial) | No edita el texto en vivo (solo corrección administrativa con marca de revisión) |
-| **Propuestas con diff palabra a palabra** | ✓ (`editar`, `insertar`, `borrar`, `mover`; `DiferenciaTexto`) | ✓ (`editar`, `insertar`, `borrar`, `mover`, desde referencia de Cocrear) | ✗ (usa posturas: `acuerdo`, `ajustar`, `falta`, `pregunta` o 2–4 propias; enmiendas diferidas a REV-E) |
-| **Propuestas desfasadas** | Condición calculada (`base_version < version_actual`); permite aceptar solo con confirmación explícita (`409` sin check) + recomposición de Word | Estado explícito `desfasada` («por revisar sobre el texto nuevo»); bloquea aceptación | No aplica (una postura por persona y parte, reemplazable) |
-| **Comentarios en hilo y ancla a fragmento** | ✓ Hilos + ancla `{desde, hasta, cita, version}` | ✓ Hilos + ancla `{desde, hasta}` + selección de texto en lector | Comentario plano por postura/parte (sin hilos ni fragmentos) |
-| **Estados del comentario** | `abierto` / `resuelto` (+ `borrador` si es de agente). **Brecha:** adoptar `incorporado` / `descartado` (ver glosario) | `abierto` / `incorporado` / `descartado` | Sin estado de resolución (solo moderación ocultar/mostrar) |
-| **Rondas y versiones congeladas** | ✓ Una ronda abierta a la vez; cierre congela instantánea; ver y comparar versiones | ✓ Una ronda abierta a la vez; cierre congela JSON; ver y comparar; exigir cierre antes de `validado` | ✗ (sesión única en vivo; dos rondas previstas a futuro) |
-| **Control de acceso e invitaciones** | Visibilidad `por_invitacion`, enlace firmado 14 días, solo Google; 404 sin acceso | `ProcesoPolicy` + lista de personas del documento (solo espacios de proceso); 404 sin acceso | Acceso del encuentro (alias/enlace/PIN/Google) |
-| **Anonimato** | Activo por defecto («Evaluación 1, 2…»); responsable ve todo | Activo por defecto («Revisora 1, 2…»); responsable ve todo | Siempre anónimo para grupo, proyección y reporte («Una persona del grupo»); facilitación ve nombre si `show_in_muro` |
-| **Anti-anclaje (ver grupo tras responder)** | ✗ (lectura abierta entre participantes del documento) | ✗ | ✓ Oculta resultado del grupo hasta que la persona responda esa parte |
-| **Conducción en vivo y proyección** | ✗ | ✗ | ✓ «Clasificación» por cambios pedidos, «Llevar al grupo» y Proyección Viva |
-| **Agentes de IA / MCP** | ✓ R6 completo (apagado por defecto, 3 herramientas MCP, cuotas 30/15 por ronda, firma en `/mis-borradores`) | ✗ Fuera de alcance explícito | ✓ Piloto WebMCP acotado (apagado por defecto, excluido de conteos humanos) |
-| **Exportar `.docx` limpio** | ✓ `EscritorDocx` propio | ✓ Planificado en RD3 (`phpword` o `EscritorDocx`) | ✗ |
-| **Exportar informe de trazabilidad** | ✓ HTML imprimible y `.docx` (por ronda, anónimo por defecto) | ✓ Planificado en RD3 (HTML imprimible y `.docx`, respeta anonimato) | Reporte interno en pantalla + **CSV anónimo** por parte (`revision.csv`) |
-| **Exportar `.md` y PDF diagramado** | ✓ En R7 (Vialgusi/Cocrear#116): `.md` o `.zip` con imágenes y versión diagramada para imprimir a PDF, probada en Edge al 100 % | ✓ Planificados en RD3 (`.md` + versión diagramada para imprimir a PDF en Chrome/Edge) | ✗ |
+| Modalidad y unidad | B · Bloques, propuesta y ancla. Importa Word. | B · Bloques, edición directa, propuesta e hilo con ancla. Lector de Markdown. | A · Árbol y matriz. Posturas configurables, parte y elemento de destino. |
+| Si cambia el original | Compara la versión base. Si no puede recomponer Word, exige confirmación. | Marca la propuesta desfasada y exige estado pendiente para decidir. | Se responde sobre una parte del árbol. No corresponde aceptar un cambio de prosa. |
+| Comentarios | `abierto` o `resuelto`. | `abierto`, `incorporado` o `descartado`. Exige motivo al resolver. | Motivo junto a la postura. |
+| Rondas y versiones | Abre, cierra y compara. | Cierre, comparación y validación sin ronda abierta. | La sala enfoca una parte y presenta recuentos. |
+| Autoridad | `evaluacion` propone. Coautoría usa `coautoria_acepta`. | Anonimato inicial y `coautoria_decide` desactivada al crear. Solo la responsable exporta. | Permiso del encuentro y reporte anónimo por parte. |
+| Agentes | Cuotas, borradores, firma y descarte. | Agente de revisión sin verificar. | Piloto WebMCP con escritura limitada. Firma equivalente sin verificar. |
+| Entrega | Word, Markdown, versión diagramada e informe en pantalla y Word. | Word, Markdown, versión diagramada y trazabilidad en pantalla y Word. Descarga por ronda comprobada en código de prueba. | Reporte y CSV por parte protegido frente a fórmulas. |
+| Código | `RevisionDocumentoService.php:38,205,261–285,391,440–480,522–616,672`, `ImportarDocumentoService.php`, `ExportarDocumentoService.php:27–56,514,645` | `DocumentosProceso.php:36,70–139,189–257,351`, `LectorMarkdown.php`, `ExportarDocumentoProceso.php:24`, `DocumentosExportarTest.php:90,216,275` | `RevisionDocumentoService.php:45,202,360,476,563–629`, `ProyeccionVivaService.php:114`, `WebMcpPilotService.php:170–185`, `ExportarRevisionController.php:32–43` |
 
-### Comunidades de Web-Dialegu (revisión 2, 07-12-2026)
+### Comunidades de Web-Dialegu
 
-La persona pidió llevar la modalidad B a la Comunidad de Memoria para revisar, en comunidad, la guía «Hagamos memoria» y la estrategia «Sembrando cuidado». Es un **port** de Sistematízame (misma lógica de dominio), con estas diferencias deliberadas:
+Modalidad B. Ver `AccesoDocumentoComunidad.php:43–44,90–133`, `CommunityDocumentService.php:37,220–259,273,334,481,631` y `CommunityDocumentExportController.php:17–45`. Al resolver también distingue incorporación y descarte.
 
 | Aspecto | Comunidades | Por qué |
 |---|---|---|
@@ -75,10 +65,10 @@ La persona pidió llevar la modalidad B a la Comunidad de Memoria para revisar, 
 | Roles | Coordinación = responsable; facilitación = coautoría; miembros activos = revisión; observadores = solo lectura | Reusa los roles de `CommunityMember` |
 | Alcance de la revisión | `comunidad` (todos los miembros activos, por defecto) o `lista` (invitadas una a una) | En una comunidad la revisión es colectiva; los documentos sensibles pueden acotarse |
 | Seudónimo | «Persona 1, 2…» | Vocabulario de comunidad, no de evaluación |
-| Ciclo visible | Línea «Leer · Comentar y proponer · Decidir · Nueva versión», fecha de cierre opcional por ronda y tarjeta en «Hoy» | La persona pidió que la revisión funcione como un ciclo |
+| Ciclo visible | Línea «Leer · Comentar y proponer · Decidir · Nueva versión», fecha de cierre opcional por ronda y tarjeta en «Hoy» | El grupo puede retomar la ronda en curso |
 | Salidas | `.md`, versión imprimible y trazabilidad; sin `.docx` | Primera entrega acotada |
 
 ## 6. Brechas prioritarias y siguiente paso
-1. **Vocabulario común (decidido el 30-11-2026, ver [GLOSARIO](../GLOSARIO.md)):** comentarios `abierto / incorporado / descartado`; opción `coautoria_decide`; código de rol `revision`. Sistematízame lo usa desde RD1. **Cocrear lo adopta en su próxima entrega** de revisión (hoy `resuelto` y `coautoria_acepta`). Una propuesta desfasada nunca se acepta a ciegas: Sistematízame la bloquea y Cocrear exige confirmación mostrando el diff contra el texto actual; las dos cumplen la norma.
-2. **Una sola forma de imprimir:** R7 de Cocrear (Vialgusi/Cocrear#116) es la referencia de la versión diagramada para Sistematízame RD3. Las lecciones de impresión en Chrome y Edge pasan a una hoja común `impresion.css` en este paquete (horizonte 2).
+1. **Vocabulario común (decidido el 30-11-2026, ver [GLOSARIO](../GLOSARIO.md)):** comentarios `abierto / incorporado / descartado`; opción `coautoria_decide`; código de rol `revision`. Sistematízame lo usa desde RD1. Queda pendiente en Cocrear de revisión (hoy `resuelto` y `coautoria_acepta`). Una propuesta desfasada nunca se acepta a ciegas: Sistematízame la bloquea y Cocrear pide confirmación cuando no puede recomponer los cambios de Word; las dos cumplen la norma.
+2. **Comparar las dos salidas diagramadas.** Ya existen en S y C. Revisar saltos, marcas de edición y anonimato con la misma ronda antes de compartir estilos.
 3. **Respetar la frontera con Encuentros:** no forzar que `revisar_documento` de Encuentros incorpore edición de párrafos ni que Cocrear/Sistematízame adopten el árbol de Excel. Si Encuentros algún día implementa enmiendas (`REV-E`), deberá reutilizar las marcas accesibles de diff (subrayado + tachado) y el vocabulario de decisión de esta ficha.

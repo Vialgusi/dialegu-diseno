@@ -1,7 +1,7 @@
 # Muro de presentación
 
 > Ficha de herramienta · revisión 1 · 29-09-2026
-> Productos: mesa de Encuentros (dialegu.com) y Sistematízame. Leer no la tiene.
+> Productos · Encuentros, Sistematízame y Cocrear.
 > Decisiones: R1, R2, R7, R15 (resuelve D20), R18. Ver `docs/SISTEMA-DISENO-DIALEGU.md` de Web-Dialegu.
 
 ## 1. Para qué sirve
@@ -57,7 +57,9 @@ Material: papel de la mesa, esquinas de papel asimétricas, sombras de tinta y r
 
 ## 6. Tabla de paridad
 
-Verificada en el código el 29-09-2026: Encuentros en `develop` más Vialgusi/Web-Dialegu#158 y #161 (abiertos); Sistematízame en `main` (`resources/views/spaces/espacio-muro.blade.php`, `resources/js/muro-mesa.js`, `EspacioMuro.php`).
+Corte del 12-12-2026 por lectura de código. E = Encuentros y U = Comunidades en Web-Dialegu `origin/develop` (`374468289`). S = Sistematízame `origin/main` (`63133ac`). C = Cocrear `origin/espejo/develop` (`6b701e8`). Las referencias indican archivo y línea inicial. Una función similar no implica que se compartan permisos ni pantallas. Leer queda sin verificar. Las marcas #158 y #161 identifican el origen del diseño. Las medidas visuales históricas quedan sin verificar en pantalla.
+
+E · `desk-tool-presentation.blade.php:9–54,86,112`, `shared-workspace.blade.php:3`, `SharedWorkspace.php:302–318,699`, `MuroPresentacionService.php:109,192–207`, `ProyeccionVivaTest.php:299`. S · `espacio-muro.blade.php:32–34,302–304,360,414,426`, `EspacioMuro.php:195–245`, `muro-mesa.js:8`.
 
 | Comportamiento | Encuentros | Sistematízame | Leer |
 |---|---|---|---|
@@ -68,24 +70,30 @@ Verificada en el código el 29-09-2026: Encuentros en `develop` más Vialgusi/We
 | Rol como trocito de cartulina | ✓ #161: quien prepara marca qué pregunta es el rol | ✓ | — |
 | «Leer completo» medido | ✓ #158 | ✓ | — |
 | Buscar sin tildes | ✓ #158 | ✓ | — |
-| Ordenar | ✓ #158 | ✓ | — |
+| Ordenar | «Alinear tarjetas» fuera del móvil (`desk-tool-presentation.blade.php:42`) | ✓ | — |
 | Agrupar por municipio o rol | ✓ #161: índice por grupo, sin tildes ni mayúsculas | ✗ | — |
 | Proyectar solo tarjetas | ✓ #158 («Pantalla completa» y proyección clásica) | ✓ (Proyectar, solo quien facilita) | — |
 | Mesa de noche | ✗ | ✓ | — |
 | Tarjeta para añadir | ✓ punteada, al inicio | ✓ «Poner mi tarjeta», al final | — |
-| Actualización automática | ✓ cada 5 s (mesa completa) | ✓ cada 30 s, pausada con el formulario abierto | — |
+| Actualización automática | Consulta cada 5 s salvo demo. Omite el renderizado si no hay cambios | ✓ cada 30 s, pausada con el formulario abierto | — |
 | Retirar la propia tarjeta | Borra la tarjeta y su foto | Oculta; se puede volver a mostrar | — |
-| Quien facilita oculta una tarjeta | ✗ No encontrado en el código | ✓ Ocultar, con confirmación | — |
-| Nombre oculto | ✓ «Una persona del grupo» | Nombre o correo de la cuenta | — |
+| Quien facilita oculta una tarjeta | Sí, en sala oculta y vuelve a mostrar | ✓ Ocultar, con confirmación | — |
+| Nombre oculto | ✓ «Una persona del grupo» | Inicial en la presentación pública. En el grupo usa nombre o etiqueta de participante (`espacio-muro.blade.php:334–337`) | — |
 | Foto en proceso con aviso a los dos minutos | ✓ | Sin verificar | — |
-| Proyección viva | Muestra la llegada de cada persona (nombre sobre el paisaje), no la tarjeta | — | — |
+| Proyección viva | Recibe la presentación con foto lista y rol | — | — |
 
-✓ lo tiene · ✗ no lo tiene · — no aplica
+En la columna de Leer, «—» indica sin verificar. La mesa de noche de E se refiere aquí a la tarjeta en la Mesa clásica.
+
+| Cocrear | Comportamiento | Código |
+|---|---|---|
+| Preparación | Rol, lugar, organización y frase configurables. Una tarjeta por persona, incluso si hay borrador u ocultación. | MuroPresentacionSpec.php:46–58 · MuroPresentacionTest.php:22 |
+| Recorrido | Buscar y ordenar se ofrecen según configuración, con más de ocho tarjetas o búsqueda activa. La proyección usa mesa de noche. | muro-presentacion.blade.php:33–53 · base.blade.php:13 |
+| Retiro | La persona puede retirar. El servicio llama a borrado y limpia medios. Moderación oculta con motivo y puede restaurar. | muro-presentacion.blade.php:82 · AportesEncuentroService.php:21 · CuidaAportesEncuentro.php:20–48 |
 
 ## 7. Brechas y siguiente paso
 
 1. **«Agrupar por» en Sistematízame.** Encuentros ya agrupa por rol o lugar (#161). Sistematízame tiene los dos campos fijos (`rol`, `lugarNombre`), así que puede traerlo sin cambiar su formulario.
-2. **Retirar y ocultar.** Encuentros borra la tarjeta de forma permanente; Sistematízame la oculta y permite volver a mostrarla, como decidió R13 para los aportes. Conviene llevar a Encuentros el ocultar reversible y la moderación de quien facilita.
+2. **Retirar y ocultar.** Encuentros borra la tarjeta de forma permanente; Sistematízame la oculta y permite volver a mostrarla, como decidió R13 para los aportes. Falta recuperar la tarjeta propia en Encuentros y Cocrear. Quien facilita ya puede moderar en sala.
 3. **Mesa de noche en Encuentros**, para salas oscuras.
 4. **Objeto en el paquete.** Los dos productos ya comparten el aspecto: `.tarjeta-presentacion` puede pasar a `mesa/mesa.css`, como `.muro` y `.nota` en la 0.7.0. Así la próxima mejora llega a los dos a la vez.
 5. **Datos de ejemplo para revisar.** Encuentros tiene un sembrador local de diez tarjetas con fotos de proporciones distintas (`videos-dialegu/piezas/mesa/herramientas/sembrar_presentacion.php`). Conviene uno igual en Sistematízame para revisar con los mismos casos.

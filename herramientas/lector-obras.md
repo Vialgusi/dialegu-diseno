@@ -1,7 +1,7 @@
 # Lector de obras: libros plegables y canciones
 
 > **Ficha de herramienta · revisión 1 · 02-12-2026**  
-> **Productos:** Leer Dialegu (visor de libros con aportes, panel de audio), Sistematízame (por construir: `libros_proceso` y `canciones_proceso`) y Web-Dialegu (Diálogos musicales, sin aportes).
+> **Productos** · Leer, Sistematízame y Encuentros (escucha con letra en el muro).
 
 ## 1. Para qué sirve y en qué momento del viaje
 
@@ -17,7 +17,7 @@ Hay dos subtipos con el mismo esqueleto:
 | Subtipo | Obra | Ancla del aporte | Implementación de referencia |
 |---|---|---|---|
 | **L1 · Libro** | Libro plegable o álbum ilustrado, una imagen por página | Página, con punto `x,y` opcional sobre la imagen | Leer: `books/read.blade.php`, `book-reader-core.js` (PageFlip), `aportes-core.js` y `aportes-mesa.js` |
-| **L2 · Canción** | Audio (o video), portada ilustrada, letra por secciones y créditos | Verso, con segundo de la grabación opcional | No existe todavía como herramienta participativa |
+| **L2 · Canción** | Audio (o video), portada ilustrada, letra por secciones y créditos | Verso, con segundo de la grabación opcional | Sistematízame, `CancionesProceso.php:19` y `ObrasAportesController.php:49` |
 
 ## 2. Quién hace qué
 
@@ -63,25 +63,21 @@ Hay dos subtipos con el mismo esqueleto:
 
 ## 6. Tabla de paridad
 
-*Verificada el 02-12-2026 en: Leer (`main` 8c97495; `books/read.blade.php`, `book-reader-core.js`, `aportes-core.js`, `aportes-mesa.js`, `BookAnnotation.php`), Sistematízame (`main` 7fec5b4; `config/procesos-sistematizacion.php`, sin la herramienta) y Web-Dialegu (`home.blade.php`, Diálogos musicales; `SharedWorkspace.php`, `conCancion` del muro de aportes).*
+Corte del 12-12-2026 por lectura de código. E = Encuentros y U = Comunidades en Web-Dialegu `origin/develop` (`374468289`). S = Sistematízame `origin/main` (`63133ac`). C = Cocrear `origin/espejo/develop` (`6b701e8`). Las referencias indican archivo y línea inicial. Una función similar no implica que se compartan permisos ni pantallas. Leer queda sin verificar. La referencia histórica del 02-12-2026 es `main` en `8c97495`.
 
-| Comportamiento | Leer | Sistematízame | Web-Dialegu |
-|---|---|---|---|
-| **L1 · Libro que pasa páginas** | ✓ PageFlip, escritorio y teléfono, pantalla completa, retoma de lectura | ✗ | ✗ |
-| **Aportes anclados a página y punto** | ✓ postits con `page_number`, `position_x` y `position_y` | ✗ | ✗ |
-| **Vocabulario de lectura** | ✓ `tiposSegunModo('reading')` | — | — |
-| **Panel de diálogo filtrable** | ✓ Observador (por tipo y por libro) | — | — |
-| **Moderación** | ✓ aprobación previa en libros; retroalimentación en el admin | — | — |
-| **L2 · Canción con letra y aportes por verso** | ✗ (panel de audio del libro, sin letra ni aportes) | ✗ | Parcial: escucha en Diálogos musicales, sin aportes |
-| **Permiso `solo_grupo` / `publicable` por obra** | ✗ (los libros son del catálogo) | ✗ (existe en la Galería) | ✗ |
-| **Compartir: enlace, tarjeta y QR** | Enlace del libro | ✗ | ✗ |
-| **Proyección** | Pantalla completa | ✗ | ✗ |
+| Comportamiento | Sistematízame | Encuentros |
+|---|---|---|
+| Libro | Lectura por páginas, pantalla completa, Diálogo filtrable por tipo y página, estado anunciado y enlaces sin JavaScript. `espacios/libros/read.blade.php:13–27,42–51`. | Lector equivalente sin verificar. |
+| Ancla | Página y punto opcionales. En canción se valida sección, verso y segundo. `ObrasAportesController.php:42–54,132–137`. | El muro incorpora música y letra. Ancla por verso sin verificar. `desk-tool-notes.blade.php:2`, `ConciertoDialogicoService.php:40,68`. |
+| Lenguaje | «Me gustó», «Me hizo pensar», «Una idea». `ObrasProceso.php:21`. | Preguntas propias del muro. `desk-tool-notes.blade.php:7–16`. |
+| Permiso y moderación | Permiso por obra. El público no recibe aportes privados. Mostrar tras moderar conserva el retiro propio. `LibrosProceso.php:37`, `CancionProcesoTest.php:173,263–315`. | El muro excluye notas privadas de la proyección. Permiso por obra sin verificar. `ProyeccionVivaTest.php:155`. |
+| Edición y salida | Protege los versos con aportes y conserva las anclas al editar. Hay imprimible con control de acceso. `CancionesProceso.php:48`, `LibroProcesoTest.php:380,541–562`. | Impresión y QR por obra sin verificar. |
 
 ## 7. Brechas y siguiente paso
 
-1. **Llevar L1 a Sistematízame desde Leer, sin rediseñar.** Se porta el núcleo (`book-reader-core.js`, `aportes-core.js` y la mesa de aportes) y se adapta el almacenamiento a los aportes del espacio. Cuando las dos copias se estabilicen, el núcleo del lector y de los aportes pasa a `@dialegu/diseno`.
-2. **Construir L2 en Sistematízame primero,** porque es donde hay canciones de procesos que compartir. Leer puede adoptarla después para sus playlists.
-3. **Adoptar en Leer el permiso por obra** cuando lea libros de procesos o de comunidades que no son del catálogo.
+1. Comparar el lector de S con Leer cuando se pueda revisar su código. Conservar el acceso por página sin JavaScript.
+2. En E, ofrecer anclaje por verso si se necesita comentar la letra. Mantener abierta la posibilidad de comentar la obra completa.
+3. Adoptar la prueba de S sobre lectura pública sin acceso a los aportes en cualquier producto que publique obras del grupo.
 
 ## 8. Decisiones que la afectan
 
