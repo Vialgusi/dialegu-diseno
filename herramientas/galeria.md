@@ -29,22 +29,24 @@ Hoy existen ocho implementaciones distintas bajo el nombre «galería». Para or
 
 ## 4. Tabla de paridad entre productos
 
-*Verificada el 30-11-2026 en: Encuentros (`GaleriaService.php`, `AlbumService.php`), Sistematízame (`GaleriaExperiencias.php`, `GaleriaFotos.php`, `EspacioGaleria.php`, `ExportacionInterna.php`), Cocrear (`GaleriaProyectosSpec.php`, `GaleriaReflexivaSpec.php`).*
+Corte del 12-12-2026 por lectura de código. E = Encuentros y U = Comunidades en Web-Dialegu `origin/develop` (`374468289`). S = Sistematízame `origin/main` (`63133ac`). C = Cocrear `origin/espejo/develop` (`6b701e8`). Las referencias indican archivo y línea inicial. Una función similar no implica que se compartan permisos ni pantallas. E · `GaleriaService.php:43–55,403,494,595`, `AlbumService.php:49,114,226–242`, `ProyeccionVivaService.php:105`. U · `GalleryService.php:116–195,285`. S · `GaleriaFotos.php:38–48`, `EspacioGaleriaFotos.php:200–292`, `GaleriaExperiencias.php:44,202,245,354`, `GaleriaExperienciasTest.php:70–94,144–184`, `ExportacionInterna.php:98,111`. C · `GaleriaProyectosSpec.php:42,98`, `GaleriaReflexivaSpec.php:44,52,97,105–112`, `AportesService.php:270,309`.
 
 | Comportamiento | Web-Dialegu (`galeria` · `album`) | Sistematízame (`galeria_iniciativas` · `galeria_fotos`) | Cocrear (`galeria_proyectos` · `galeria_reflexiva`) |
 |---|---|---|---|
 | **G1 · Exposición curada (≤ 8 obras + miradas)** | ✓ `galeria` (hasta 8 obras, 10 miradas/obra, ancla en punto) | ✓ `galeria_fotos` (hasta 8 obras, 10 miradas/obra, ancla en imagen) | ✓ `galeria_reflexiva` (estaciones curadas + guía de entrevista) |
 | **Reacciones `conmueve / interroga / reconozco`** | ✓ | ✓ (en `galeria_fotos`) | ✓ (en `galeria_reflexiva`, apagadas por defecto) |
 | **G2 · Fichas subidas por participantes** | Solo en Comunidades (`CommunityGallery`) | ✓ `galeria_iniciativas` (relato ≤ 150 palabras, hasta 3 fotos, apoyo citado) | ✓ `galeria_proyectos` (demo, repo, captura, herramientas IA, prompt clave) |
-| **Vistas disponibles** | Sala / cuadrícula | 3 vistas en experiencias: sala, mapa (DANE), cuadrícula | 5 vistas en proyectos (`sala`, `cuadricula`, `mapa`, `recorrido`, `bento`); 3 en reflexiva (incluye sala 3D) |
-| **Comentarios en fichas de participantes** | Reacciones y hoja de salida en Comunidades | 3 preguntas configurables (`iniciativa_respuesta`), cerrables por equipo | Miradas ≤ 280 chars con ancla opcional `x,y` + `me_gusta` opcional |
-| **Historial al editar ficha propia** | ✗ | Edición directa (registro en `RegistroCambios` si la edita el equipo) | ✓ Historial con restauración (`aporte_revisiones`) |
-| **Permiso `solo_grupo` vs `publicable`** | ✓ Original privado hasta permiso | ✓ (`espacio` vs `publicar`; controla `lectura_abierta`) | ✓ (`solo_grupo` vs `publicable`) |
-| **Agentes de IA (borradores firmados)** | ✗ | ✗ | ✓ En ambas galerías (`solo_personas` o `delegacion`) |
-| **Proyección en sala** | ✓ Proyección Viva (en `album_fotografico`) | ✗ | Recorrido / sala 3D |
-| **Exportación** | Reporte anónimo por obra | ✓ 2 CSV internos anónimos (`galeria` y `galeria-comentarios` en experiencias; sin CSV en `galeria_fotos`) | ✗ |
+| **Vistas disponibles** | Sala / cuadrícula | 3 vistas en experiencias: sala, mapa (DANE), cuadrícula | 5 vistas en proyectos (`sala`, `cuadricula`, `mapa`, `recorrido`, `bento`); 3 en reflexiva (`recorrido`, `mapa`, `muro`) |
+| **Comentarios en fichas de participantes** | En U se envía a revisión, se publica o devuelve y se puede retirar y reaccionar | 3 preguntas configurables (`iniciativa_respuesta`), cerrables por equipo | Miradas ≤ 280 caracteres con ancla opcional `x,y` + `me_gusta` opcional |
+| **Historial al editar ficha propia** | Sin verificar | Edición directa (registro en `RegistroCambios` si la edita el equipo) | ✓ Historial con restauración (`aporte_revisiones`) |
+| **Permiso `solo_grupo` vs `publicable`** | G1 exige permiso para mostrar al grupo. G3 guarda confirmación. Permiso de difusión pública sin verificar | ✓ (`espacio` vs `publicar`; controla `lectura_abierta`) | ✓ (`solo_grupo` vs `publicable`) |
+| **Agentes de IA (borradores firmados)** | Sin verificar | Sin verificar | Proyectos configura confirmación humana. Reflexiva ofrece `solo_personas` o `delegacion` |
+| **Proyección en sala** | ✓ Proyección Viva (en `album_fotografico`) | Sin verificar | Recorrido. Proyección independiente sin verificar |
+| **Exportación** | G1 anonimiza en proyección y observación. Descarga por obra sin verificar | ✓ 2 CSV internos anónimos (`galeria` y `galeria-comentarios` en experiencias; G1 sin verificar) | Descarga directa sin verificar |
+
+**Álbum de Encuentros** · Por defecto admite 20 fotos por persona, ajustable de 1 a 50. Proyección Viva selecciona solo fotos listas y conserva el texto alternativo. El retiro llama a borrado. No equivale a devolver una ficha para corregirla en Comunidades.
 
 ## 5. Brechas prioritarias y siguiente paso
 1. **Unificar nombres visibles:** dejar claro ante el usuario cuándo entra a una *Galería de reflexión* (G1), cuándo a una *Galería de experiencias/proyectos* (G2) y cuándo a un *Álbum* (G3). Hoy «Galería» significa cosas distintas incluso dentro de Sistematízame.
-2. **Cerrar el vacío de exportación en G1 y en Cocrear:** `galeria_fotos` en Sistematízame y las dos galerías de Cocrear no tienen exportación directa de miradas/fichas, mientras `galeria_iniciativas` ya resolvió muy bien el par de CSV anónimos (`galeria` + `galeria-comentarios`).
+2. **Cerrar el vacío de exportación en G1 y en Cocrear:** `galeria_fotos` en Sistematízame y las dos galerías de Cocrear requieren comprobar la salida directa de miradas y fichas, mientras `galeria_iniciativas` ya resolvió muy bien el par de CSV anónimos (`galeria` + `galeria-comentarios`).
 3. **Adoptar el patrón de permisos de imagen de Sistematízame y Encuentros como estándar del ecosistema:** servir siempre fotos privadas por ruta autorizada, con permiso explícito `solo_grupo / publicable` antes de cualquier vista abierta o entregable externo.
